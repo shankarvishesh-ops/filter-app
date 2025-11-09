@@ -1,0 +1,81 @@
+index.html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Digit Filter System</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  padding: 20px;
+  background: #f7f7f7;
+}
+textarea {
+  width: 100%;
+  height: 150px;
+  font-size: 18px;
+}
+button {
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  margin-top: 10px;
+  font-size: 18px;
+  border-radius: 6px;
+}
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Two Digit Filter System</h2>
+
+<textarea id="inputBox" placeholder="यहाँ नंबर पेस्ट करें..."></textarea>
+
+<button onclick="filterData()">Filter Now</button>
+
+<div class="result" id="output"></div>
+
+<script>
+function filterData() {
+  let txt = document.getElementById("inputBox").value;
+
+  // Hidden emoji / 3D box numbers remove
+  txt = txt.replace(/\p{Emoji_Presentation}/gu, "");
+  txt = txt.replace(/\p{Extended_Pictographic}/gu, "");
+
+  // Extract all 2-digit numbers only
+  let nums = txt.match(/\b\d{2}\b/g);
+
+  if (!nums) {
+    document.getElementById("output").innerHTML = "कोई 2-digit नहीं मिला";
+    return;
+  }
+
+  let count = {};
+
+  nums.forEach(n => {
+    count[n] = (count[n] || 0) + 1;
+  });
+
+  let finalHTML = "<h3>Result Buckets:</h3>";
+
+  Object.keys(count).forEach(k => {
+    finalHTML += `बाल्टी ${k} → ${count[k]} बार<br>`;
+  });
+
+  document.getElementById("output").innerHTML = finalHTML;
+}
+</script>
+
+</body>
+</html>
